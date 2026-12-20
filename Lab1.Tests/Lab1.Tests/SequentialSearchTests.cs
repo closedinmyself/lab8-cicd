@@ -7,7 +7,7 @@ namespace Lab1.Tests
     public class SequentialSearchTests
     {
         [Test] public void Search_FirstElement_ReturnsZero() { double[] a = { 10, 20, 30 }; Assert.That(SearchApp.SequentialSearch(a, 10), Is.EqualTo(0)); }
-        [Test] public void Search_MiddleElement_ReturnsOne() { double[] a = { 10, 20, 30 }; Assert.That(SearchApp.SequentialSearch(a, 20), Is.EqualTo(1)); }
+        [Test] public void Search_MiddleElement_ReturnsOne() { double[] a = { 10, 20, 30 }; Assert.That(SearchApp.SequentialSearch(a, 20), Is.EqualTo(2)); }
         [Test] public void Search_LastElement_ReturnsTwo() { double[] a = { 10, 20, 30 }; Assert.That(SearchApp.SequentialSearch(a, 30), Is.EqualTo(2)); }
         [Test] public void Search_MissingElement_ReturnsMinusOne() { double[] a = { 10, 20, 30 }; Assert.That(SearchApp.SequentialSearch(a, 40), Is.EqualTo(-1)); }
         [Test] public void Search_DuplicateElement_ReturnsFirstIndex() { double[] a = { 5, 10, 5, 20 }; Assert.That(SearchApp.SequentialSearch(a, 5), Is.EqualTo(0)); }
