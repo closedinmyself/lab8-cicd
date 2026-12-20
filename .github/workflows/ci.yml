@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Сборка и тесты (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab1.Tests/Lab1.Tests.slnx
+
+      - name: Сборка
+        run: dotnet build Lab1.Tests/Lab1.Tests.slnx --no-restore --configuration Release
+
+      - name: Запуск тестов NUnit
+        run: dotnet test Lab1.Tests/Lab1.Tests.slnx --no-build --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Сохранение результатов тестов
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults
+
+  publish:
+    name: Публикация программы
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Публикация приложения
+        run: dotnet publish laba1/laba1/laba1.csproj --configuration Release --output publish
+
+      - name: Сохранение собранной программы
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-app
+          path: publish
