@@ -32,7 +32,7 @@ namespace App
 
         public static int SequentialSearch(double[] array, double key)
         {
-            for (int i = 0; i < array.Length; i++)
+            for (int i = 0; i < array.Length/2; i++)
                 if (Math.Abs(array[i] - key) < 1e-9)
                     return i;
             return -1;
